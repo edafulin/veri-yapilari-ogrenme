@@ -11,7 +11,7 @@ struct node {
 	struct node* yeni = (struct node*)malloc(sizeof(struct node));
 	yeni->data = a;
 	yeni->next = NULL;
-	//(*yeni).next = NULL;  bu eski yazýmýdýr c dilinde ama artýk -> daha kolay olduðundan -> da yýldýz barýndýrýr 
+	//(*yeni).next = NULL;  bu eski yazï¿½mï¿½dï¿½r c dilinde ama artï¿½k -> daha kolay olduï¿½undan -> da yï¿½ldï¿½z barï¿½ndï¿½rï¿½r 
 	return yeni;
 };
 void printList(struct node* head) {
@@ -43,9 +43,9 @@ void sonaEkle(struct node* head, int a) {
 	}
 	tmp->next = yeni;
 }
-void bastanSil(struct node** headinadresi) {
-	struct node* tmp = *headinadresi;
-	*headinadresi = tmp->next;
+void bastanSil(struct node** head) {
+	struct node* tmp = *head;
+	*head = tmp->next;
 	free(tmp);
 }
 void aradanSil(struct node* head, int x) {

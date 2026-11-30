@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <limits.h>
 
 struct Stack {
 	int top;
@@ -7,17 +8,17 @@ struct Stack {
 	int* array;
 };
 struct stack* createStack(unsigned capacity) {
-	struct Stack* stack = (struct Stack*)malloc(sizeof(struct Stack));
-	stack->capacity = capacity;
-	stack->top = -1;
-	stack->array = (int*)malloc(stack->capacity * sizeof(int));
-	return stack;
+	struct Stack* yeni = (struct Stack*)malloc(sizeof(struct Stack));
+	yeni->capacity = capacity;
+	yeni->top = -1;
+	yeni->array = (int*)malloc(yeni->capacity * sizeof(int));
+	return yeni;
 }
-struct stack* isFull(struct Stack* stack) {
+int isFull(struct Stack* stack) {
 	return stack->top == stack->capacity - 1;
 }
 
-struct stack* isEmpty(struct Stack* stack) {
+int isEmpty(struct Stack* stack) {
 	return stack->top == -1;
 }
 
@@ -42,7 +43,9 @@ int pop(struct Stack* x) {
 	if(isEmpty(x)) {
 		return;
 	}
-	return x->array[x->top-1];
+	int alinan = x->array[x->top];
+	x->top = x->top - 1;
+	return alinan;
 }
 
 

@@ -7,3 +7,8 @@ x64/
 *.vcxproj
 *.filters
 *.user
+*.json
+*.exe
+*.ilk
+*.obj
+*.pdb
